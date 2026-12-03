@@ -339,9 +339,9 @@ Each figure is there as a `.pdf` (use this in Overleaf) and a `.png` (a preview,
 - Stockfish (depth 12) grades every answer: legal, the best move, centipawns lost (capped at 1,000). Why: an objective, automatic referee far stronger than any human.
 
 **SFT** (copy a target move: the simplest way to teach the task and the answer format)
-- `sft_v1`: 20,000 positions; target = the player's move; learning rate 2 × 10⁻⁴, cosine schedule, effective batch 32.
+- `sft_v1`: 20,000 positions, a uniform random sample (fixed seed) of the training positions, shuffled and each seen once; one stage, chess positions only, no curriculum or mixing with other data; target = the player's move; learning rate 2 × 10⁻⁴, cosine schedule, effective batch 32.
 - `sft_stockfish`: target = Stockfish's best move (depth 10). Why: puzzles accept only the best move, and strong players often play another reasonable move (our TA's suggestion).
-- `sft_100k`: 100,000 positions; the first 20,000 are `sft_v1`'s, in the same order. Why: the SFT model gave the best move little probability (about 1.5%), so DPO and RL had little to sharpen, and `sft_stockfish` suggested 20,000 examples were too few.
+- `sft_100k`: 100,000 positions, which include all of `sft_v1`'s 20,000. The trainer shuffles all 100,000 before training, so the first 20,000 examples it trains on are mostly other positions (about 20% are `sft_v1`'s). Why: the SFT model gave the best move little probability (about 1.5%), so DPO and RL had little to sharpen, and `sft_stockfish` suggested 20,000 examples were too few.
 - `sft_100k_stockfish`: 100,000 positions, Stockfish's moves. Why: do Stockfish's moves help with enough data? (a 2 × 2: answer source × data size)
 - `base_legal_moves`, `sft_legal_moves`: the legal-move prompt, untrained and with SFT on 20,000 positions. Why: illegal answers were the largest failure (28% of `sft_v1`'s); this separates knowing the rules from choosing a move.
 - `sft_100k_legal_moves`: 100,000 positions with the list. Why: both changes helped, in different ways (more data lowered centipawn loss, the list model's weakness): do they add up? (a second 2 × 2: prompt × data size)
@@ -375,7 +375,7 @@ Each figure is there as a `.pdf` (use this in Overleaf) and a `.png` (a preview,
 **Fix in the current draft:**
 - 2.5: "After filtering, we have 50,000 qualifying games" → the first 50,000 games that passed were kept.
 - 2.6 describes only the puzzles: add the held-out game positions and the games.
-- 2.8.1 never says the two data sizes (20,000 and 100,000 positions, the first 20,000 the same).
+- 2.8.1 never says the two data sizes (20,000 and 100,000 positions; the 100,000 include `sft_v1`'s 20,000).
 - 2.9: "Stockfish's preferred move, evaluated at depth 10, as the chosen response" has no verb.
 - 2.10: GRPO compares each answer with its group's average (itself included), not "the other responses".
 - 2.11 gives no reason beyond "the strongest model at the time": add the legality-bonus reason above, and why RL was not rerun from `sft_100k_legal_moves`.
