@@ -54,6 +54,13 @@ def test_puzzle_before_after_gif(tmp_path):
     assert Image.open(path).n_frames == 2
 
 
+def test_board_figure_draws_a_position_with_arrows(tmp_path):
+    fig = plots.board_figure("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", tmp_path / "board.pdf",
+                             arrows=[("a1a8", "#1baf7a"), ("h2h3", "#7a7872")], figsize=(3, 3))
+    assert (tmp_path / "board.pdf").exists() and tuple(fig.get_size_inches()) == (3, 3)
+    assert len([a for a in fig.axes[0].texts if getattr(a, "arrow_patch", None) is not None]) == 2
+
+
 def test_paper_figures_are_drawn_at_their_printed_size(tmp_path):
     effects = [{"label": "player's moves", "group": "more data", "color": "#2a78d6", "star": True,
                 "puzzles": (1.6, 0.4, 3.6)},

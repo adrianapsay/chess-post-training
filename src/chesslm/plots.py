@@ -714,8 +714,11 @@ BOARD_LIGHT, BOARD_DARK = "#ecdab9", "#ae8a68"
 PIECE_GLYPHS = {"k": "♚", "q": "♛", "r": "♜", "b": "♝", "n": "♞", "p": "♟"}  # filled glyphs, colored per side
 
 
-def _draw_board(ax, board, move=None, arrow_color=None):
-    """Draw a position from the side to move's point of view, with an optional arrow for a move."""
+def _draw_board(ax, board, move=None, arrow_color=None, arrows=(), coordinates=False):
+    """Draw a position from the side to move's point of view, with an optional arrow for a move.
+
+    arrows: more (move, color) pairs to draw. coordinates: write the files (a-h) and ranks (1-8) around the board.
+    """
     import chess
     from matplotlib import patheffects
 
@@ -740,10 +743,32 @@ def _draw_board(ax, board, move=None, arrow_color=None):
             ax.text(x, y - 0.04, PIECE_GLYPHS[piece.symbol().lower()], ha="center", va="center", fontsize=21,
                     color="#ffffff" if white else "#111111",
                     path_effects=[patheffects.withStroke(linewidth=1.6, foreground="#111111" if white else "#ffffff")])
-    if move is not None:
-        (x0, y0), (x1, y1) = xy(move.from_square), xy(move.to_square)
+    if coordinates:
+        for i in range(8):
+            file, rank = (7 - i, 7 - i) if flip else (i, i)
+            ax.text(i + 0.5, -0.25, "abcdefgh"[file], ha="center", va="center", fontsize=_fs(8), color=MUTED)
+            ax.text(-0.25, i + 0.5, str(rank + 1), ha="center", va="center", fontsize=_fs(8), color=MUTED)
+    for arrow_move, color in ([(move, arrow_color)] if move is not None else []) + list(arrows):
+        (x0, y0), (x1, y1) = xy(arrow_move.from_square), xy(arrow_move.to_square)
         ax.annotate("", (x1, y1), (x0, y0), arrowprops=dict(arrowstyle="-|>,head_width=0.5,head_length=0.7",
-                                                            color=arrow_color, linewidth=4, alpha=0.85))
+                                                            color=color, linewidth=4, alpha=0.85))
+
+
+def board_figure(fen, path, arrows=(), figsize=(3.25, 3.25)):
+    """One position as a still figure (PDF or PNG, by the path's suffix), from the side to move's point of view.
+
+    arrows: (move in UCI, color) pairs, e.g. [("e1e8", plots.COLORS[2])] for a solution in green.
+    """
+    import chess
+
+    board = chess.Board(fen)
+    fig, ax = plt.subplots(figsize=figsize, facecolor=SURFACE)
+    _draw_board(ax, board, arrows=[(chess.Move.from_uci(uci), color) for uci, color in arrows], coordinates=True)
+    ax.set_xlim(-0.5, 8)  # room for the coordinates
+    ax.set_ylim(-0.5, 8)
+    fig.tight_layout(pad=0.1)
+    fig.savefig(path, facecolor=SURFACE)
+    return fig
 
 
 def puzzle_before_after(puzzles, before, after, path, labels=("before", "after"), seconds_per_puzzle=1.8, note=None):

@@ -247,11 +247,16 @@ Sections 8 and 9 follow the paper's sections and hold what each one needs. The p
 | Table 1 | `table1_models.tex` (LaTeX to paste; `table1_models.md` to view) | both columns |
 | Fig. 2 | `fig2_effects.pdf` | both columns |
 | Fig. 3 | `fig3_sft.pdf` | one column |
-| Fig. 4 | `fig4_dpo.pdf` | one column |
-| Fig. 5 | `fig5_rl.pdf` | both columns |
-| Fig. 6 | `fig6_tradeoff.pdf` | one column |
+| Fig. 4 | `fig5_rl.pdf` | both columns |
+| Fig. 5 | `fig6_tradeoff.pdf` | one column |
+| Fig. 6 (appendix A) | `fig7_example.pdf` | one column |
+| Fig. 7 (appendix D) | `fig4_dpo.pdf` | one column |
 
-Each figure is there as a `.pdf` (use this in Overleaf) and a `.png` (a preview, to view on GitHub). Notebook 16 (section 11) draws them from the results, so their numbers match these notes. No other figure in `results/figures/` goes in the paper.
+The file names keep their original numbers. The DPO figure moved to the appendix so that the main text fits in 8 pages, which renumbered the figures after Fig. 3.
+
+Each figure is there as a `.pdf` (use this in Overleaf) and a `.png` (a preview, to view on GitHub). Notebook 16 (section 11; section 12 for Fig. 7) draws them from the results, so their numbers match these notes. No other figure in `results/figures/` goes in the paper.
+
+**Appendix** (after the references; not counted in the 8 pages): A, an example position (Fig. 6: test puzzle EVlXZ, its prompt, and four models' answers); B, evaluation details (held-out positions, games, grading, statistics; the facts under "Evaluation sets", "Prompt, decoding, grading" and "Why the results can be trusted" below); C, training settings (Table 2, from `configs/`); D, DPO training (Fig. 7, the DPO probability plot, referenced from Finding 3). The main text only points to it.
 
 **Getting the figures and Table 1 into Overleaf**
 1. **Use the `.pdf` files.** They stay sharp at any size and are already sized for ICML; the `.png` files are previews.
