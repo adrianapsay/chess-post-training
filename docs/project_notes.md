@@ -52,7 +52,7 @@ Table 1 in [`results/figures/paper/`](../results/figures/paper/table1_models.md)
 
 ## Paper figures
 
-Notebook 16 draws all of these from the saved results. Upload the PDFs to Overleaf and use the PNGs for a quick look.
+Notebook 16 draws all of these from the saved results of our runs. We used all of these for our paper.
 
 | In the paper | File |
 |---|---|
@@ -65,4 +65,4 @@ Notebook 16 draws all of these from the saved results. Upload the PDFs to Overle
 | Fig. 6 (appendix A) | `fig7_example.pdf` |
 | Fig. 7 (appendix D) | `fig4_dpo.pdf` |
 
-File numbers are older than the paper's numbering since the DPO figure moved to the appendix.
+File numbers are older than the paper's numbering since we did some reordering of the figures in the paper.
