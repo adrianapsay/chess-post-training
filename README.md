@@ -48,9 +48,9 @@ pip install -r requirements.txt
 pytest
 ```
 
-On Databricks, open the shared Git folder, pick **Serverless GPU → Small (1xA10)** and click **Run all**. The first cell installs whatever Databricks is missing. Long runs work better as a Job. Commit only `results/` from Databricks, since committing a notebook there wipes its outputs on GitHub.
+However, we were fortunately granted access to Databricks compute, thanks to CS289, and we did most of our training on that platform with their NVIDIA A10 GPUs. If using Databricks, open the shared Git folder, pick **Serverless GPU → Small (1xA10)** and click **Run all**. The first cell will install whatever Databricks is missing for training. Long runs work better as a Job. Commit only `results/` from Databricks, since committing a notebook there wipes outputs on GitHub.
 
-Data and checkpoints aren't on GitHub. Notebook 01 rebuilds the data, and trained adapters live on the team drive.
+Data and checkpoints aren't on GitHub. Notebook 01 rebuilds the data for training setup.
 
 ## Notebooks
 
@@ -88,16 +88,6 @@ Run them in order. Notebooks 08 to 15 have a `QUICK_CHECK` flag for a short dry 
 | `results/<model>.json` | Every graded answer |
 | `results/figures/<run>/` | Figures and tables for each experiment |
 | `results/figures/paper/` | The paper's figures and Table 1 |
-
-## If something breaks
-
-| Problem | Fix |
-|---|---|
-| CUDA out of memory | Lower `batch_size` in `configs/eval.yaml` or `configs/sft.yaml` |
-| Setup check says CPU only | Reinstall torch with the line above |
-| Stockfish not found | Check `STOCKFISH_PATH` and restart VS Code |
-| Model download stalls | Delete the `.incomplete` file in the Hugging Face cache and `setx HF_HUB_DISABLE_XET 1` |
-| Windows blocks a pandas DLL | `pip install pandas==2.3.3` |
 
 ## Team
 
