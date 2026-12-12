@@ -24,3 +24,4 @@
 
 - Set up the Overleaf document and the report outline
 - Did the literature review and wrote the related work
+- Main contributor for the first draft, final draft, and peer review
